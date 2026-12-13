@@ -1,3 +1,5 @@
+using MathemaSharp.Kernels;
+
 namespace PlotSharp;
 
 /// <summary>Legacy node-field limit selection: floor-index percentiles, optional symmetry, and a unit expansion for tiny ranges.</summary>
@@ -22,9 +24,11 @@ public sealed record FieldColorLimits(double Min, double Max)
         }
         if (values.Count == 0 && (min is null || max is null))
             throw new ArgumentException("All-missing fields require both explicit limits.", nameof(field));
-        values.Sort();
-        double lo = min ?? values[(int)(clipPercentile * (values.Count - 1))];
-        double hi = max ?? values[(int)((1 - clipPercentile) * (values.Count - 1))];
+        double[] clipped = [double.NaN, double.NaN];
+        if (values.Count > 0)
+            Statistics.Quantile<double>(values.ToArray(), new Lane(values.Count, 1, 1), [clipPercentile, 1 - clipPercentile], clipped, QuantileMethod.Lower);
+        double lo = min ?? clipped[0];
+        double hi = max ?? clipped[1];
         if (lo > hi) throw new ArgumentException("Selected color limits are reversed.");
         if (symmetric) { double magnitude = Math.Max(Math.Abs(lo), Math.Abs(hi)); lo = -magnitude; hi = magnitude; }
         // Deliberately retain legacy expansion, not ColorScale's constant-range center policy.

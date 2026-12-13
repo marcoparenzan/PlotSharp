@@ -11,5 +11,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../../../MathemaSharp/src/libs/MathemaSharp.Geometry/MathemaSharp.Geometry.csproj" />
+    <ProjectReference Include="../../../../MathemaSharp/src/libs/MathemaSharp.Kernels/MathemaSharp.Kernels.csproj" />
   </ItemGroup>
 </Project>
