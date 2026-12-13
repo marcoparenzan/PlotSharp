@@ -7,7 +7,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>plotsharp</ToolCommandName>
     <PackageId>PlotSharp.Cli</PackageId>
-    <Version>0.1.0-net11-preview.1</Version>
+    <Version>0.1.0-net11-preview.2</Version>
     <Authors>Marco Parenzan</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Description>plotsharp — command-line tool for PlotSharp: render a CSV to an SVG line or scatter chart.</Description>
