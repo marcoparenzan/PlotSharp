@@ -10,7 +10,7 @@ internal static class ContourKernel
         Func<int,T> x,Func<int,T> y,T level,bool[,]? mask,
         bool forwardOppositeEdges,bool preserveDegenerate,bool skipNonFiniteCornerSum) where T:INumber<T>
     {
-        var source=MathemaSharp.Geometry.IsoContours.Trace(rows,columns,sample,x,y,level,mask,forwardOppositeEdges,preserveDegenerate,skipNonFiniteCornerSum);
+        var source=MathemaSharp.Geometry.IsoContours.Trace(rows,columns,sample,x,y,level,mask is null?null:MathemaSharp.Arrays.NDArray<bool>.From(mask),forwardOppositeEdges,preserveDegenerate,skipNonFiniteCornerSum);
         var result=new Charts.Segment<T>[source.Count];
         for(var i=0;i<result.Length;i++){var s=source[i];result[i]=new(s.X1,s.Y1,s.X2,s.Y2);}return result;
     }
