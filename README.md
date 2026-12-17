@@ -46,10 +46,10 @@ MIT, Copyright (c) 2026 Marco Parenzan; see [LICENSE](LICENSE). This code was de
 
 ## A note on licensing
 
-This is a development exercise, not a commercial effort and not a way to take anything from anyone. It tries to show that .NET and C# can do the same kind of
-scientific work as Python, in the hope that someone will try it. Its licensing, including the third-party material it adapts or credits, was reviewed with the help
-of generative AI, with the aim of the greatest respect for the rights of the owners. That is not legal advice, and some points are still open: they are listed in
-[LICENSING.md](../ScienceSharp/LICENSING.md). If you own material that is used here and have a concern, please open an issue: it will be discussed and, if needed, fixed or removed.
+This is a personal, non-commercial development exercise: it explores how far .NET and C# can go in the scientific work usually done in
+Python. The code is MIT-licensed and was written with generative AI. Third-party material keeps its own licence: the list, and the points
+still open, are in [LICENSING.md](https://github.com/marcoparenzan/ScienceSharp/blob/main/LICENSING.md). This is not legal advice. If something here is yours and should not be, please open an
+issue: it will be fixed or removed.
 
 ## Geometry phase 4 — contour migration
 PlotSharp delegates its shared contour traversal to MathemaSharp.Geometry.IsoContours; Charts.MarchingSquares overloads and Segment/Segment<T> return types are unchanged. RectilinearContours<T> retains INumber<T> (including decimal); the engine exposes a legacy-compatible Trace plus the IFloatingPointIeee754 MarchingSquares API returning Segment2<T>. Fixed edge order, summed-corner policy, exact-level segments and arithmetic order preserved. Geometry source preview.7; PlotSharp preview.3; neither packed. Direction PlotSharp -> Geometry -> BCL, no cycle.
