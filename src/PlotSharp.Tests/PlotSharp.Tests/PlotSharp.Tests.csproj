@@ -20,7 +20,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\PlotSharp\PlotSharp\PlotSharp.csproj" />
-    <ProjectReference Include="..\..\tools\PlotSharp.Inventory\PlotSharp.Inventory.csproj" />
     <ProjectReference Include="../../../../articoli/2026.10 NavierStokes/src/NavierStokes.Core/NavierStokes.Core.csproj" />
     <None Include="../../../../MathemaSharp/ops/compatibility/palette-baseline.json" Link="Fixtures/palette-baseline.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../../../MathemaSharp/ops/compatibility/png-baseline.json" Link="Fixtures/png-baseline.json" CopyToOutputDirectory="PreserveNewest" />

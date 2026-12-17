@@ -5,40 +5,10 @@
 - `src/PlotSharp.slnx`: active .NET 11 solution.
 - `src/PlotSharp/PlotSharp/`: library, Charts API and SVG renderer.
 - `src/PlotSharp.Tests/PlotSharp.Tests/`: xUnit tests.
-- `src/imports/<origin>/`: unchanged archive, excluded from the solution.
-- `import-manifest.csv`: provenance and hashes of the original imports; it does not describe the hashes of extracted/modified files.
 - `notebooks/`: space reserved for the future gallery.
 - `ops/`: operations space; no pipeline activated.
 
-## Regenerable inventory (P01)
-
-Active tool `src/tools/PlotSharp.Inventory`, with no dependency on PlotSharp. Tests references it to test CSVs, declarations, notebook decoding and mapping. Output in `ops/inventory/`: files.csv (provenance/classification/hash), public-declarations.csv (declarations and proposed destination), notebook-calls.csv (cell/line/call), references.csv (ProjectReference/PackageReference and csproj presence).
-
-Last run: 148 files, 478 lines with public declarations, 68 chart/display occurrences in the notebooks, 86 project/package references, 0 missing ProjectReference in the current perimeter. **Zero missing csproj does not prove complete sources, restore or build of the consumers.** `.ralfai/undo` imports were found: they stay in the file/hash catalogue as provenance, but are excluded from the current API/uses/references. No snapshot was modified.
-
-Limits: lexical scanner, not Roslyn/semantic API; it does not collect non-public declarations, does not reconstruct multi-line signatures nor the full scope and may include public lines in multi-line comments. Notebooks analysed via JSON (Unicode escapes decoded), only the source of code cells, not output/markdown; the Chart/Charts/IndexedCharts/plt regex does not cover aliases or dynamic calls and may include strings/comments. The generated CSVs are review baselines, not approved compatibility decisions. Do not edit them manually: change the tool's rules and regenerate; curated decisions are in this matrix/roadmap.
-
-### Destination matrix for NDSharp.Plot material
-
-All rows are **proposals to verify**, not completed extractions. The individual declarations and line numbers are in the CSV.
-
-| Source | Surface collected | Proposed destination / status |
-|---|---|---|
-| Artists.cs | Artist/DrawContext, Line2D, Scatter, Patch/Rect/Ellipse/Polygon, TextArtist, ImageArtist, ArrowProps/CoordSpace | P03 model + P05 backend; no complete equivalence with the current Series |
-| Axes.cs | GridCell, Legend, Axes, limits/inversions, linear/log ticks, coordinate conversion, Colorbar | P05 Figure/Axes facade; log ticks/inversions/advanced legends missing |
-| Figure.cs | Figure/SubplotParams, Renderer, Layout/tight_layout, RenderPng | P05 figure model + raster renderer; not consolidated |
-| FigureExtensions.cs | Figure extensions | P05 compatibility, to be brought along with the model |
-| Colormap.cs / Colormaps.g.cs | Colormap/Colors and generated palettes | P03 scale/colormap + P05 compatibility; complete palette not extracted |
-| Contour.cs | ContourArtist/IMappable and algorithm | P05 contour/fill compatibility; the current overlay does not replace this API |
-| Quiver.cs | Quiver Artist, bounds and shaft/head geometry | Geometry adapted in FieldOverlays, Artist/bounds/legend API not consolidated |
-| Plot3D.cs | Artist3D, Line3D/Scatter3D/Poly3D/Text3D, projection | P05 model/projection/backend; neither excluded nor implemented |
-| Text.cs | Fonts, TextMetrics, MathText | P05 typography/backend; fonts and licences to be preserved |
-| Ticks.cs | Locator/formatter, offset, log | P03/P05 axes; the current NiceTicks is not equivalent |
-| Fonts/*.ttf and LICENSE_DEJAVU | Third-party assets | P02/P05 notice and backend resources; not embedded |
-| HighLevelTests.cs | Original plotting API tests | P05 compatibility tests; archived, not run |
-| tools/oracle/gen_colormaps.py | Palette generation | Source tool to keep as provenance/generation; not core runtime |
-
-NavierStokes: LineChart/Series/options/Num/NiceTicks adapted; MarchingSquares adapted with a different contract; FieldPlot/FieldToPng and the complete ColorMap not replaced. MathemaSharp: Lines/Panels/Stems and Line have a partial facade; display, NaN-gap, tooltip and scales differ; Table/Tiles/Quote remain presentation to be classified. JupyterSharp: host/assembly/notebook are consumers, not a new renderer; PySharpLib.Matplotlib is available only as a binary, no source API reconstructed.
+On 2026-12-17 the snapshots under `src/imports/` (copies of the author's earlier repositories, never built), their manifest and the `PlotSharp.Inventory` tool that catalogued them were removed (suite L3). Passages below that cite those paths are history.
 
 ## Functional inventory and decisions
 
@@ -59,9 +29,9 @@ NDSharp.Plot requires NDSharp, SkiaSharp 3.119.0 and Linux/macOS native assets; 
 
 ## Provenance of the extraction
 
-`src/PlotSharp/PlotSharp/Charts.cs` derives from `src/imports/NavierStokes/src/NavierStokes.Core/Charts.cs`: Series, LineChartOptions, LineChart, Header, NiceTicks, Num, Esc and the colours were kept; fields/PNG/contour were excluded. Namespace changed; validation of coordinates, bounds, sizes and colours added; the guard on the ticks strengthened. Another graphics library was not implemented from scratch.
+`src/PlotSharp/PlotSharp/Charts.cs` derives from the earlier `NavierStokes.Core/Charts.cs` (the author's own code): Series, LineChartOptions, LineChart, Header, NiceTicks, Num, Esc and the colours were kept; fields/PNG/contour were excluded. Namespace changed; validation of coordinates, bounds, sizes and colours added; the guard on the ticks strengthened. Another graphics library was not implemented from scratch.
 
-Licences: NDSharp includes LICENSE and MIT headers; the fonts have a separate licence. JupyterSharp includes LICENSE. NavierStokes, MathemaSharp, NDSharp and JupyterSharp are the author's own code, and since the decision of 2026-10-29 the whole suite, this repository included, is MIT, Copyright (c) 2026 Marco Parenzan. The snapshots in `src/imports` do not all carry their own LICENSE file; their origin is not audited (suite L3). The DejaVu fonts keep their separate licence and notice. Publishing a package is a separate decision, no longer blocked for rights.
+Licences: NDSharp includes LICENSE and MIT headers; the fonts have a separate licence. JupyterSharp includes LICENSE. NavierStokes, MathemaSharp, NDSharp and JupyterSharp are the author's own code, and since the decision of 2026-10-29 the whole suite, this repository included, is MIT, Copyright (c) 2026 Marco Parenzan. The DejaVu fonts keep their separate licence and notice. Publishing a package is a separate decision, no longer blocked for rights.
 
 ## Boundaries
 
@@ -73,7 +43,7 @@ Active tests: XML/escaping, line/scatter, empty and inconsistent inputs, colours
 
 `FieldOverlays.cs`: MarchingSquares derives from the algorithm in NavierStokes.Core/Charts.cs (edge order and pairing kept). Eager validation, masks, Segment results and removal of degenerate segments added. The saddle cases keep a fixed pairing: an asymptotic decider remains a future option to compare, not a declared property of the current algorithm.
 
-The SVG quiver geometry adapts the shaft/triangle construction of `src/imports/NDSharp/src/NDSharp.Plot/Quiver.cs`, origin NDSharp, copyright Marco Parenzan, repository with MIT licence in `src/imports/NDSharp/LICENSE`. Distribution has to keep the complete MIT notice. No SkiaSharp dependency introduced: head in pixels (8 maximum) instead of points/DPI, explicit Scale.
+The SVG quiver geometry adapts the shaft/triangle construction of the earlier `NDSharp.Plot/Quiver.cs`, origin NDSharp, copyright Marco Parenzan, repository with MIT licence in `src/imports/NDSharp/LICENSE`. Distribution has to keep the complete MIT notice. No SkiaSharp dependency introduced: head in pixels (8 maximum) instead of points/DPI, explicit Scale.
 
 Heatmap interprets values and vectors at the cell centres; FieldExtent continues to describe the outer edges. Overlays share plotW/plotH and the field orientation and use unique GUID clips. The mask excludes a contour quadrilateral if one of the samples is excluded; quiver removes only the masked samples, not the parts of the arrow over other excluded cells. The vector mapping can distort angles if the physical aspect ratio is not preserved.
 

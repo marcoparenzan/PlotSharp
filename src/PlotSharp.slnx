@@ -12,7 +12,4 @@
     <Project Path="PlotSharp.Cli/PlotSharp.Cli/PlotSharp.Cli.csproj" />
     <Project Path="PlotSharp.Cli.Tests/PlotSharp.Cli.Tests/PlotSharp.Cli.Tests.csproj" />
   </Folder>
-  <Folder Name="/Tools/">
-    <Project Path="tools/PlotSharp.Inventory/PlotSharp.Inventory.csproj" />
-  </Folder>
 </Solution>

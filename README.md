@@ -22,13 +22,13 @@ dotnet build src/PlotSharp.slnx
 dotnet test src/PlotSharp.slnx
 ```
 
-The solution includes the library, tests, a console gallery and the import inventory tool (`src/tools/PlotSharp.Inventory`). The regenerable catalogue is in `ops/inventory/`; the compatibility review remains open. To generate the examples:
+The solution includes the library, tests, a command line and a console gallery; the compatibility review remains open. To generate the examples:
 
 ```sh
 dotnet run --project src/PlotSharp.Gallery/PlotSharp.Gallery/PlotSharp.Gallery.csproj -- artifacts/gallery
 ```
 
-Open `artifacts/gallery/index.html` in the browser. The gallery was run and the individual SVGs/panels validated as XML; no visual check was made in the browser. `src/imports/` contains reference snapshots, **not active projects** and not a complete copy of the original repositories. The snapshots and `import-manifest.csv` have not been modified; the snapshots are archived as they were and are not translated (some of their documents are in Italian).
+Open `artifacts/gallery/index.html` in the browser. The gallery was run and the individual SVGs/panels validated as XML; no visual check was made in the browser.
 
 To adopt locally: add a ProjectReference to `src/PlotSharp/PlotSharp/PlotSharp.csproj`. No NuGet version has been published and no consumer updated.
 

@@ -1,5 +1,7 @@
 # PlotSharp — roadmap and completion status
 
+> On 2026-12-17 the snapshots under `src/imports/` (copies of the author's earlier repositories, never built), their manifest and the `PlotSharp.Inventory` tool that catalogued them were removed (suite L3). Passages below that cite those paths are history.
+
 This document is the register of the product and of the consumers. It replaces the previous sequence of tranches: a feature being present does not imply that the original material is consolidated or that a consumer has been migrated.
 
 ## 1. Project objective

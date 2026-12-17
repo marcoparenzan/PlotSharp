@@ -263,22 +263,12 @@ var segments = Charts.MarchingSquares(new double[,] { { 0, 1 }, { 0, 1 } }, 0.5)
 
 These APIs are not automatically compatible with NDSharp.Quiver or NavierStokes.FieldPlot. They do not include streamlines, contour stitching or non-uniform coordinates. The gallery adds `overlays.svg`.
 
-## Regenerating the import catalogue
-
-From the repository root:
-
-```sh
-dotnet run --project src/tools/PlotSharp.Inventory/PlotSharp.Inventory.csproj -- .
-```
-
-The tool writes exclusively `ops/inventory/files.csv`, `public-declarations.csv`, `notebook-calls.csv`, `references.csv`; it does not change the snapshots or the manifest. It is a lexical scanner: public lines and Chart/Charts/IndexedCharts/plt calls in code cells, not a semantic compatibility verification. It does not include the `.ralfai/undo` backups in the analysis of the current consumers. See ARCHITECTURE for limits and the destination matrix.
-
 ## Future migration
 
 - NavierStokes line/scatter: replace namespace `NavierStokes.Core` with `PlotSharp` where these APIs are used; do not yet remove FieldPlot/FieldToPng.
 - MathemaSharp: use `IndexedCharts.Line` and `IndexedCharts.Lines/Panels`, passing the result to the kernel's HTML display. The facade supports Start, Dashed and Stems with an optional band. Table/Tiles/Quote are presentation, not Charts.
 - NDSharp: keep the existing Figure/Axes until a compatible facade is available; the NDArray adapter must stay outside the core.
-- JupyterSharp: display host and assembly distribution, not the source of a new renderer. Do not replace DLLs in the snapshots.
+- JupyterSharp: display host and assembly distribution, not the source of a new renderer.
 
 These are planning instructions, not migrations already carried out.
 
